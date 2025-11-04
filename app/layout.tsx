@@ -1,0 +1,29 @@
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  title: 'Face Wash Fox - Mụn',
+  description: 'Quy trình nặn mụn - Sạch mụn tận gốc - Chuẩn y khoa 12 bước',
+  icons: {
+   
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        <div className="min-h-screen">
+          {children}
+        </div>
+      </body>
+    </html>
+  )
+}
