@@ -18,9 +18,9 @@ function doPost(e) {
 
     // Xử lý dữ liệu đầu vào
     if (Array.isArray(data)) {
-      // Nếu có 7 phần tử, phần tử thứ 7 là tên tab
-      if (data.length === 7) {
-        const requestedSheet = data[6];
+      // Nếu có 8 phần tử, phần tử thứ 8 là tên tab
+      if (data.length === 8) {
+        const requestedSheet = data[7];
         // Kiểm tra tab có hợp lệ không, hoặc cho phép tạo tab mới nếu chưa có
         if (CONFIG.VALID_SHEETS.includes(requestedSheet)) {
           targetSheet = requestedSheet;
@@ -29,23 +29,47 @@ function doPost(e) {
           // (tab sẽ được tạo tự động nếu chưa tồn tại)
           targetSheet = requestedSheet || CONFIG.DEFAULT_SHEET_NAME;
         }
+        data = data.slice(0, 7); // Chỉ lấy 7 phần tử đầu
+      } else if (data.length === 7) {
+        // Trường hợp cũ (không có targetTab) - phần tử thứ 7 là targetTab
+        const requestedSheet = data[6];
+        if (CONFIG.VALID_SHEETS.includes(requestedSheet)) {
+          targetSheet = requestedSheet;
+        } else {
+          targetSheet = requestedSheet || CONFIG.DEFAULT_SHEET_NAME;
+        }
         data = data.slice(0, 6); // Chỉ lấy 6 phần tử đầu
       }
       
       if (data.length < 6) return json({ success: false, error: 'Array must have at least 6 items' });
       
       // Chuyển array thành object
-      data = { 
-        name: data[0], 
-        phone: data[1], 
-        email: data[2], 
-        notes: data[3] || '', 
-        date: data[4], 
-        time: data[5]
-      };
+      // Cấu trúc: name, phone, email, branch, notes, date, time
+      if (data.length === 7) {
+        data = { 
+          name: data[0], 
+          phone: data[1], 
+          email: data[2], 
+          branch: data[3] || '',
+          notes: data[4] || '', 
+          date: data[5], 
+          time: data[6]
+        };
+      } else {
+        // Trường hợp cũ (6 phần tử): name, phone, email, branch, date, time
+        data = { 
+          name: data[0], 
+          phone: data[1], 
+          email: data[2], 
+          branch: data[3] || '',
+          notes: '', 
+          date: data[4], 
+          time: data[5]
+        };
+      }
     }
 
-    const { name, phone, email, notes, date, time } = data || {};
+    const { name, phone, email, branch, notes, date, time } = data || {};
     
     // Validation
     if (!name || !phone) return json({ success: false, error: 'Missing required fields: name, phone' });
@@ -58,21 +82,21 @@ function doPost(e) {
     if (!sheet) {
       sheet = ss.insertSheet(targetSheet);
       // Thêm header row
-      sheet.getRange(1, 1, 1, 6).setValues([[
-        'Tên khách hàng', 'SĐT', 'Email', 'Chi nhánh', 'Ngày', 'Giờ'
+      sheet.getRange(1, 1, 1, 7).setValues([[
+        'Tên khách hàng', 'SĐT', 'Email', 'Chi nhánh', 'Ghi chú', 'Ngày', 'Giờ'
       ]]);
       // Format header row
-      sheet.getRange(1, 1, 1, 6).setFontWeight('bold');
-      sheet.getRange(1, 1, 1, 6).setBackground('#E8F0FE');
+      sheet.getRange(1, 1, 1, 7).setFontWeight('bold');
+      sheet.getRange(1, 1, 1, 7).setBackground('#E8F0FE');
     } else {
       // Kiểm tra xem tab có header chưa, nếu chưa thì thêm
       const lastRow = sheet.getLastRow();
       if (lastRow === 0) {
-        sheet.getRange(1, 1, 1, 6).setValues([[
-          'Tên khách hàng', 'SĐT', 'Email', 'Chi nhánh', 'Ngày', 'Giờ'
+        sheet.getRange(1, 1, 1, 7).setValues([[
+          'Tên khách hàng', 'SĐT', 'Email', 'Chi nhánh', 'Ghi chú', 'Ngày', 'Giờ'
         ]]);
-        sheet.getRange(1, 1, 1, 6).setFontWeight('bold');
-        sheet.getRange(1, 1, 1, 6).setBackground('#E8F0FE');
+        sheet.getRange(1, 1, 1, 7).setFontWeight('bold');
+        sheet.getRange(1, 1, 1, 7).setBackground('#E8F0FE');
       }
     }
 
@@ -81,7 +105,8 @@ function doPost(e) {
       name,
       "'" + String(phone),     // Giữ số 0 đầu
       email || '',
-      notes || '',            // Ghi chú từ form
+      branch || '',            // Chi nhánh
+      notes || '',             // Ghi chú từ form
       date || '',
       time || ''
     ];

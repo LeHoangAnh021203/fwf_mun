@@ -1,7 +1,21 @@
-import { ArrowRight, MapPin, Sparkles } from "lucide-react";
-import Image from "next/image";
+'use client';
+
+import { ArrowRight, MapPin, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import type { MouseEvent } from 'react';
 
 export function Hero() {
+  const handleBookingClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const element = document.getElementById('booking');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Fallback for browsers that do not support scrollIntoView options
+    if (!element) {
+      window.location.hash = 'booking';
+    }
+  };
   return (
     <section id="home" className="pt-0 pb-12 sm:pb-16 lg:py-20">
       {/* Mobile: Full width image */}
@@ -20,32 +34,39 @@ export function Hero() {
             <Sparkles className="w-4 h-4 text-white" />
           </div>
         </div>
-        
+
         {/* Mobile content below image */}
         <div className="px-4 py-8">
           <div className="text-center">
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Quy trình nặn mụn{" "}
+              Quy trình nặn mụn{' '}
               <span className="bg-gradient-to-r from-sky-500 to-cyan-600 bg-clip-text text-transparent">
                 Sạch mụn tận gốc
               </span>
             </h1>
 
-            <p className="text-lg text-gray-600 mb-6">
-              Chuẩn y khoa 12 bước
-            </p>
+            <p className="text-lg text-gray-600 mb-6">Chuẩn y khoa 12 bước</p>
 
             <div className="flex flex-col gap-3 justify-center items-center mb-8">
-              <a href="#booking" className="bg-gradient-to-r from-sky-500 to-cyan-600 text-white px-6 py-3 rounded-lg hover:from-sky-600 hover:to-cyan-700 transition-all flex items-center justify-center space-x-2 w-full">
+              <a
+                href="#booking"
+                onClick={handleBookingClick}
+                className="bg-gradient-to-r from-sky-500 to-cyan-600 text-white px-6 py-3 rounded-lg hover:from-sky-600 hover:to-cyan-700 transition-all flex items-center justify-center space-x-2 w-full cursor-pointer"
+              >
                 <span>Đặt lịch ngay</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
-              <a href="https://hethong.facewashfox.com/" target="_blank" rel="noopener noreferrer" className="border border-cyan-300 text-cyan-700 px-6 py-3 rounded-lg hover:bg-cyan-50 transition-colors flex items-center justify-center space-x-2 w-full">
+              <a
+                href="https://hethong.facewashfox.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-cyan-300 text-cyan-700 px-6 py-3 rounded-lg hover:bg-cyan-50 transition-colors flex items-center justify-center space-x-2 w-full"
+              >
                 <MapPin className="w-5 h-5" />
                 <span>Xem Chi Nhánh</span>
               </a>
             </div>
-            
+
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 max-w-sm mx-auto">
               <div className="text-center">
@@ -72,27 +93,34 @@ export function Hero() {
             {/* Content */}
             <div className="text-left">
               <h1 className="text-6xl font-bold text-gray-900 mb-6">
-                Quy trình nặn mụn{" "}
+                Quy trình nặn mụn{' '}
                 <span className="bg-gradient-to-r from-sky-500 to-cyan-600 bg-clip-text text-transparent">
-                 Sạch Mụn Tận Gốc 
+                  Sạch Mụn Tận Gốc
                 </span>
               </h1>
 
-              <p className="text-xl text-gray-600 mb-8 max-w-2xl">
-                Chuẩn y khoa 12 bước
-              </p>
+              <p className="text-xl text-gray-600 mb-8 max-w-2xl">Chuẩn y khoa 12 bước</p>
 
               <div className="flex gap-4 justify-start items-center mb-12">
-                <a href="#booking" className="bg-gradient-to-r from-sky-500 to-cyan-600 text-white px-8 py-3 rounded-lg hover:from-sky-600 hover:to-cyan-700 transition-all flex items-center space-x-2">
+                <a
+                  href="#booking"
+                  onClick={handleBookingClick}
+                  className="bg-gradient-to-r from-sky-500 to-cyan-600 text-white px-8 py-3 rounded-lg hover:from-sky-600 hover:to-cyan-700 transition-all flex items-center space-x-2 cursor-pointer"
+                >
                   <span>Đặt lịch ngay</span>
                   <ArrowRight className="w-5 h-5" />
                 </a>
-                <a href="https://hethong.facewashfox.com/" target="_blank" rel="noopener noreferrer" className="border border-cyan-300 text-cyan-700 px-8 py-3 rounded-lg hover:bg-cyan-50 transition-colors flex items-center space-x-2">
+                <a
+                  href="https://hethong.facewashfox.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border border-cyan-300 text-cyan-700 px-8 py-3 rounded-lg hover:bg-cyan-50 transition-colors flex items-center space-x-2"
+                >
                   <MapPin className="w-5 h-5" />
                   <span>Xem Chi Nhánh</span>
                 </a>
               </div>
-              
+
               {/* Stats */}
               <div className="grid grid-cols-3 gap-6 max-w-md">
                 <div className="text-center">

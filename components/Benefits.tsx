@@ -27,12 +27,12 @@ const process = [
   {
     step: '01',
     title: 'Đánh giá & tư vấn',
-    description: 'Phân tích tình trạng da và xây dựng phác đồ',
+    description: 'Phân tích tình trạng da bằng máy soi da AI',
   },
   {
     step: '02',
     title: 'Làm sạch chuyên sâu',
-    description: 'Làm sạch, mở nang lông nhẹ nhàng',
+    description: 'Tẩy trang, tẩy tế bào chết và hút mụn',
   },
   {
     step: '03',
@@ -42,7 +42,7 @@ const process = [
   {
     step: '04',
     title: 'Chăm sóc sau điều trị',
-    description: 'Hướng dẫn phục hồi và theo dõi kết quả',
+    description: 'Đắp mặt nạ, Điện di lạnh và bôi kem phục hồi',
   },
 ];
 
@@ -66,7 +66,7 @@ export function Benefits() {
         </div>
 
         <div className="flex flex-col items-center justify-center pt-4">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Rửa mặt sai cách</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Tác nhân gây mụn</h2>
           <Image
             src="/Làm sạch da.png"
             alt="Quy trình nặn mụn"
@@ -80,10 +80,10 @@ export function Benefits() {
         <div className="px-4 py-8">
           <div className="text-center">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-              Lợi ích của công nghệ Meso
+              Quy  trình nặn mụn chuẩn y khoa 12 bước
             </h2>
             <p className="text-lg text-gray-600 mb-6">
-              Công nghệ Meso mang lại nhiều lợi ích tuyệt vời cho làn da của bạn
+            Quy  trình nặn mụn chuẩn y khoa 12 bước mang lại nhiều lợi ích tuyệt vời cho làn da của bạn
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
@@ -123,7 +123,7 @@ export function Benefits() {
         <div className="max-w-7xl mx-auto">
           {/* Benefits */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Lợi ích của công nghệ Meso</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Quy trình nặn mụn chuẩn y khoa 12 bước</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               Công nghệ Meso mang lại nhiều lợi ích tuyệt vời cho làn da của bạn
             </p>
@@ -193,7 +193,7 @@ export function Benefits() {
             </div>
             <div className='bg-gradient-to-r from-sky-500 to-cyan-600 rounded-full px-2 py-1 shadow-lg animate-bounce text-white text-xs font-bold'>
               <h2 className="text-center text-2xl sm:text-3xl font-bold text-white-900 mb-4 mt-4 ">
-                Rửa mặt sai cách
+               Tác nhân gây mụn
               </h2>
             </div>
           </div>

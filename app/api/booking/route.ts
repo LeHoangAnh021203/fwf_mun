@@ -77,12 +77,13 @@ export async function POST(request: Request) {
         // Use same structure as Google Sheets API (booking data)
         // Thêm thông tin tab ở cuối để xác định tab đích
         const targetTab = body.targetTab || "Ladipage 20_10"; // Mặc định tab "Ladipage 20_10"
-        // Cấu trúc: Tên khách hàng, SĐT, Email, Chi nhánh, Ngày, Giờ
+        // Cấu trúc: Tên khách hàng, SĐT, Email, Chi nhánh, Ghi chú, Ngày, Giờ
         const payload = [
           name || "",              // name - từ form
           phone || "",             // phone - từ form
           email || "",             // email - từ form
           branch || "",            // chi nhánh - chỉ gửi tên chi nhánh, không có prefix
+          notes || "",             // notes - ghi chú từ form
           new Date().toLocaleDateString('vi-VN'), // date - ngày đăng ký
           new Date().toLocaleTimeString('vi-VN'), // time - giờ đăng ký
           targetTab, // Thông tin tab đích
